@@ -369,7 +369,6 @@ docker run -dit --net=host \
 # 复制代码到容器内
 docker cp /home/xxx/PersonalExam/. docker_person_exam:/app/ # xxx为你上传的目录
 ```
-![显示](img/8ebce37f131e58737321f7b3559c7c81.png)
 **注意**：
 - 容器内代码路径: `/app/education/`
 - 数据目录: `/app/education/data/`（包含数据库文件 `education_system.db`，建议通过volume挂载持久化）
