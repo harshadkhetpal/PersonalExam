@@ -339,7 +339,7 @@ flowchart TD
 ```bash
 docker run -dit --net=host \
   --name docker_person_exam \
-  --device /dev/davinci6 \
+  --device /dev/davinci2 \
   --device /dev/davinci_manager \
   --device /dev/devmm_svm \
   --device /dev/hisi_hdc \
@@ -431,7 +431,7 @@ ls -lh /opt/pangu/openPangu-Embedded-7B-V1.1/
 
 #### 步骤1: 准备JSON题库文件
 
-将JSON格式的题库文件保存在 `education/data/` 目录下。
+将JSON格式的题库文件保存在 `education/data/` 目录下。代码仓中有对应示例[question_database_4.json](.education/data/question_database_4.json)。
 
 题目JSON格式示例：
 
@@ -449,24 +449,41 @@ ls -lh /opt/pangu/openPangu-Embedded-7B-V1.1/
 ]
 ```
 
-#### 步骤2: 迁移数据到数据库
+#### 步骤2: 安装依赖
 
-使用迁移脚本将JSON格式转换为数据库格式：
+在运行迁移脚本之前，需要先安装项目依赖：
 
 ```bash
 # 进入容器
 docker exec -it docker_person_exam /bin/bash
+cd /app
+
+# 安装依赖（使用国内镜像源，速度更快）
+# 由于torch torch-npu torchaudio torchvision vllm vllm-ascend这几个包已经在docker中存在，安装是可能造成版本冲突，故不在requirements.txt中申明
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+#### 步骤3: 迁移数据到数据库
+
+使用迁移脚本将JSON格式转换为数据库格式：
+
+```bash
+# 进入容器（如果还没进入）
+docker exec -it docker_person_exam /bin/bash
 cd /app/education
 
-# 运行迁移脚本
+# 运行迁移脚本，初始化系统数据库
 python migrate_to_database.py
 ```
 
+![alt text](img/image.png)
+
 **注意**: 
-- 系统首次启动时会自动创建默认用户账号：
+- 系统首次启动时会自动创建默认用户账号，也可直接修改初始化脚本：
   - 学生账号: `student_001` / `123456`
   - 教师账号: `teacher` / `admin123`
 - 后续添加题目可以通过UI界面进行（见使用指南中的"题库管理"部分）
+
 
 ### 6. 启动系统
 
@@ -482,20 +499,16 @@ python migrate_to_database.py
 ```bash
 # 进入运行中的容器
 docker exec -it docker_person_exam /bin/bash
-cd /app
-
-# 安装依赖（使用国内镜像源，速度更快）
-# 由于torch torch-npu torchaudio torchvision vllm vllm-ascend这几个包已经在docker中存在，安装是可能造成版本冲突，故不在requirements.txt中申明
-pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-
-# 在容器内启动系统
 cd /app/education
 
 # 设置环境变量（根据实际路径调整）
 export PANGU_MODEL_PATH=/opt/pangu/openPangu-Embedded-7B-V1.1
 
+# 启动系统
 python main.py
 ```
+
+**注意**: 如果之前没有安装依赖，请先执行步骤5中的依赖安装命令。
 
 **重要提示**:
 - 初次运行构建知识图谱需要一定时间，请耐心等待
@@ -503,9 +516,9 @@ python main.py
 - 如果要修改端口，请在 `education/config.py` 中修改 `UI_CONFIG['port']` 的值，或通过环境变量 `GRADIO_SERVER_PORT` 设置
 - 确保机器已经开放相应端口，如果是云服务器还需要在安全组中设置
 
-![启动界面](img/416d63f2ace0064e16c1de10565bd9f6.png)
+![alt text](img/image-1.png)
 
-![运行界面](img/3a017ea219588d140d900805130dd2cd.png)
+![alt text](img/image-2.png)
 
 ## ⚙️ 配置说明
 
@@ -576,7 +589,7 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 
 打开浏览器访问系统地址（默认 http://localhost:7860），系统启动后会显示登录界面。
 
-![登录界面](img/image.png)
+![alt text](img/image-3.png)
 
 ### 2. 用户注册与登录
 
@@ -586,7 +599,7 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 2. 填写用户名、密码和角色（学生/教师）
 3. 完成注册后即可使用新账号登录
 
-![注册界面](img/image-2.png)
+![alt text](img/image-4.png)
 
 #### 使用默认账号登录
 
@@ -594,7 +607,7 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 - **学生账号**: `student_001` / `123456`
 - **教师账号**: `teacher` / `admin123`
 
-![登录界面](img/微信图片_2025111211331860_1.jpg)
+![alt text](img/image-5.png)
 
 ### 3. 学生功能
 
@@ -610,13 +623,21 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
    - 查看答案反馈后，点击"下一题"继续
 5. **完成测评**: 所有题目完成后，系统会生成个性化的评估报告
 
-![答题界面](img/image-3.png)
+开始答题
 
-![提交答案](img/image-4.png)
+![alt text](img/image-6.png)
 
-![测评界面](img/微信图片_2025111211331860_2.jpg)
+提交答案
 
-![测评报告](img/微信图片_2025111211331860_3.jpg)
+![alt text](img/image-7.png)
+
+评测界面
+
+![alt text](img/image-8.png)
+
+评测报告
+
+![alt text](img/image-9.png)
 
 #### 查看学习分析
 
@@ -624,11 +645,18 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 2. 查看历史答题记录
 3. 查看掌握度雷达图和学习统计
 
-![学习分析](img/image-5.png)
+学习分析
 
-![学习分析详情](img/59ced7bb989570f31c327b14d0abf9ff.png)
+![alt text](img/image-10.png)
 
-![雷达图](img/036e6c21995062bdcf82d63a537d9cca.png)
+掌握度雷达
+
+![alt text](img/image-11.png)
+
+最近答题历史
+
+![alt text](img/image-12.png)
+
 
 #### 查看知识图谱
 
@@ -636,19 +664,14 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 2. 选择布局算法（spring/circular/kamada_kawai）
 3. 查看题目、知识点和难度之间的关系网络
 
-![知识图谱](img/image-6.png)
+知识图谱
 
-![知识图谱详情](img/9d9937f6ba0c093f3ed85f806d972cd6.png)
+![alt text](img/image-14.png)
+
+![alt text](img/image-15.png)
 
 ### 4. 教师功能
 
-#### 查看学生答题情况
-
-1. **登录教师账号**: 使用教师账号登录系统
-2. 在相应界面选择要查看的学生
-3. 查看该学生的详细答题情况和学习数据
-
-![学生管理](img/image-7.png)
 
 #### 题库管理
 
@@ -656,9 +679,29 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 2. 查看所有题目列表和统计信息
 3. **添加新题目**: 点击"添加题目"按钮，填写题目信息（问题、答案、解析、难度、知识点等）即可添加到题库中
 
-![题库管理](img/image-8.png)
+题库管理
 
-![题库管理详情](img/0148140158105.png)
+![alt text](img/image-16.png)
+
+添加新的题目
+
+![alt text](img/image-17.png)
+
+#### 查看学生答题情况
+
+1. **登录教师账号**: 使用教师账号登录系统
+2. 在相应界面选择要查看的学生
+3. 查看该学生的详细答题情况和学习数据
+
+
+学生管理
+
+![alt text](img/image-18.png)
+
+查看学生答题情况
+
+![alt text](img/image-19.png)
+
 ## 📁 项目结构
 
 ```
