@@ -239,8 +239,7 @@ class EnhancedEducationUI:
             user_state = gr.State(value=None)
             
             gr.Markdown("""
-            # 🧠 智能教育系统(数据库版)
-            ## 基于LLM和知识图谱的个性化学习平台
+            # 基于LLM和知识图谱的个性化出题系统
             """)
             
             # 登录/注册界面
