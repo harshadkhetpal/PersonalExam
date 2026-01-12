@@ -34,6 +34,13 @@ class KnowledgeGraphVisualizer:
         
         logger.info("知识图谱可视化器初始化完成")
     
+    def load_from_global_graph(self, kg_graph: nx.DiGraph):
+        self.graph = nx.Graph()
+        for node, data in kg_graph.nodes(data=True):
+            self.graph.add_node(node, **data)
+        for u, v, data in kg_graph.edges(data=True):
+            self.graph.add_edge(u, v, **data)
+    
     def build_graph_from_questions(self, questions: List[Dict[str, Any]]):
         """
         从题目数据构建知识图谱
@@ -174,9 +181,11 @@ class KnowledgeGraphVisualizer:
         # 按类型分组节点
         node_traces = {}
         node_types = {
-            'knowledge': {'color': '#FF6B6B', 'symbol': 'diamond', 'size': 30, 'name': '知识点'},
-            'difficulty': {'color': '#4ECDC4', 'symbol': 'square', 'size': 25, 'name': '难度'},
-            'question': {'color': '#95E1D3', 'symbol': 'circle', 'size': 15, 'name': '题目'}
+            'major_point': {'color': '#FF6B6B', 'symbol': 'diamond', 'size': 28, 'name': '知识点大类'},
+            'minor_point': {'color': '#4ECDC4', 'symbol': 'square', 'size': 24, 'name': '知识点小类'},
+            'concept': {'color': '#FFD93D', 'symbol': 'triangle-up', 'size': 20, 'name': '概念'},
+            'method': {'color': '#A8E6CF', 'symbol': 'triangle-down', 'size': 18, 'name': '方法'},
+            'question': {'color': '#95E1D3', 'symbol': 'circle', 'size': 12, 'name': '题目'}
         }
         
         for node_type, style in node_types.items():
@@ -189,7 +198,13 @@ class KnowledgeGraphVisualizer:
                     x, y = pos[node]
                     x_coords.append(x)
                     y_coords.append(y)
-                    texts.append(data.get('title', node))
+                    if node_type == 'question':
+                        q = data.get('data', {})
+                        txt = q.get('问题', '')
+                        texts.append((txt[:30] + '...') if txt else node)
+                    else:
+                        txt = data.get('title') or data.get('name')
+                        texts.append(txt if txt else node)
             
             if x_coords:  # 只有当该类型有节点时才添加
                 node_traces[node_type] = go.Scatter(

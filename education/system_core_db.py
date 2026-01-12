@@ -153,7 +153,7 @@ class SmartEducationSystemDB:
             
             logger.info("🎨 初始化可视化...")
             self.visualizer = create_visualizer(self.config.VISUALIZATION_CONFIG)
-            self.visualizer.build_graph_from_questions(all_questions)
+            self.visualizer.load_from_global_graph(self.knowledge_graph)
             
             logger.info("✅ 系统初始化完成（数据库版 + 知识图谱 + 自动检测）")
             
@@ -385,7 +385,7 @@ class SmartEducationSystemDB:
                 self.config.SMART_QUESTION_CONFIG
             )
             
-            self.visualizer.build_graph_from_questions(all_questions)
+            self.visualizer.load_from_global_graph(self.knowledge_graph)
             
             logger.info("✅ 知识图谱重建完成")
             return True

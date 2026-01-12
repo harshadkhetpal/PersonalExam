@@ -106,7 +106,7 @@ class SmartEducationSystem:
             
             logger.info("🎨 初始化可视化组件...")
             self.visualizer = create_visualizer(self.config.VISUALIZATION_CONFIG)
-            self.visualizer.build_graph_from_questions(all_questions)
+            self.visualizer.load_from_global_graph(self.knowledge_graph)
             
             self.models_loaded = True
             logger.info("✅ 系统初始化完成 - 知识图谱智能学习版")
