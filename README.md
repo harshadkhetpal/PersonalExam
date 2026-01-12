@@ -1,5 +1,9 @@
 # 🧠 基于LLM和知识图谱协同的个性化出题系统
 
+![alt text](media/image.png)
+
+![alt text](media/image-1.png)
+
 **Personalized Question Generation System Based on LLM and Knowledge Graph Collaboration**
 
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/sribdcn/PersonalExam)
@@ -598,7 +602,7 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 2. 填写用户名、密码和角色（学生/教师）
 3. 完成注册后即可使用新账号登录
 
-![alt text](img/image-4.png)
+![alt text](media/image-2.png)
 
 #### 使用默认账号登录
 
@@ -606,7 +610,9 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 - **学生账号**: `student_001` / `123456`
 - **教师账号**: `teacher` / `admin123`
 
-![alt text](img/image-5.png)
+![alt text](media/image-3.png)
+
+![alt text](media/image-4.png)
 
 ### 3. 学生功能
 
@@ -624,19 +630,23 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 
 开始答题
 
-![alt text](img/image-6.png)
+![alt text](media/image-5.png)
 
 提交答案
 
-![alt text](img/image-7.png)
+![alt text](media/image-6.png)
 
 评测界面
 
-![alt text](img/image-8.png)
+![alt text](media/image-7.png)
 
 评测报告
 
-![alt text](img/image-9.png)
+![alt text](media/image-8.png)
+
+![alt text](media/image-9.png)
+
+![alt text](media/image-10.png)
 
 #### 查看学习分析
 
@@ -646,7 +656,7 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 
 学习分析
 
-![alt text](img/image-10.png)
+![alt text](media/image-11.png)
 
 掌握度雷达
 
@@ -654,7 +664,7 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 
 最近答题历史
 
-![alt text](img/image-12.png)
+![alt text](media/image-12.png)
 
 
 #### 查看知识图谱
@@ -664,6 +674,8 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 3. 查看题目、知识点和难度之间的关系网络
 
 知识图谱
+
+![alt text](media/image-13.png)
 
 ![alt text](img/image-14.png)
 
@@ -692,14 +704,20 @@ export GRADIO_SERVER_PORT=7860  # 修改UI端口
 2. 在相应界面选择要查看的学生
 3. 查看该学生的详细答题情况和学习数据
 
+题库管理
+
+![alt text](media/image-16.png)
+
+![alt text](media/image-17.png)
+
 
 学生管理
 
-![alt text](img/image-18.png)
+![alt text](media/image-14.png)
 
 查看学生答题情况
 
-![alt text](img/image-19.png)
+![alt text](media/image-15.png)
 
 ## 📁 项目结构
 
