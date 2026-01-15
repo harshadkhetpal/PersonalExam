@@ -94,6 +94,9 @@ class KnowledgeGraphBuilder:
             kp_groups[key].append(q)
         
         total_groups = len(kp_groups)
+        concept_count = 0
+        method_count = 0
+        
         for idx, (kp_key, kp_questions) in enumerate(kp_groups.items(), 1):
             logger.info(f"分析知识点 {idx}/{total_groups}: {kp_key}")
             
@@ -103,8 +106,14 @@ class KnowledgeGraphBuilder:
             relations = self._call_llm_for_relations(kp_key, context)
             
             self._add_relations_to_graph(kp_key, relations)
+            
+            # 统计概念和方法
+            concept_count += len(relations.get('concepts', []))
+            method_count += len(relations.get('methods', []))
         
         logger.info(f"知识关系提取完成: {self.graph.number_of_edges()} 条边")
+        logger.info(f"  📌 总计提取概念: {concept_count} 个")
+        logger.info(f"  🔧 总计提取方法: {method_count} 个")
     
     def _build_context(self, questions: List[Dict[str, Any]]) -> str:
         context_parts = []
@@ -188,30 +197,46 @@ class KnowledgeGraphBuilder:
         minor_node = f"KP_Minor:{kp_key}"
         
         # 添加概念节点
-        for concept in relations.get('concepts', []):
+        concepts = relations.get('concepts', [])
+        for concept in concepts:
             concept_node = f"Concept:{concept}"
             if not self.graph.has_node(concept_node):
                 self.graph.add_node(concept_node, type='concept', name=concept)
             self.graph.add_edge(minor_node, concept_node, relation='involves')
         
+        if concepts:
+            logger.debug(f"  📌 核心概念: {', '.join(concepts)}")
+        
         # 添加前置知识关系
-        for prereq in relations.get('prerequisites', []):
+        prerequisites = relations.get('prerequisites', [])
+        for prereq in prerequisites:
             prereq_node = f"KP_Minor:{prereq}"
             if self.graph.has_node(prereq_node):
                 self.graph.add_edge(prereq_node, minor_node, relation='prerequisite')
         
+        if prerequisites:
+            logger.debug(f"  📚 前置知识: {', '.join(prerequisites)}")
+        
         # 添加后续知识关系
-        for next_topic in relations.get('next_topics', []):
+        next_topics = relations.get('next_topics', [])
+        for next_topic in next_topics:
             next_node = f"KP_Minor:{next_topic}"
             if self.graph.has_node(next_node):
                 self.graph.add_edge(minor_node, next_node, relation='leads_to')
         
+        if next_topics:
+            logger.debug(f"  ➡️  后续知识: {', '.join(next_topics)}")
+        
         # 添加方法节点
-        for method in relations.get('methods', []):
+        methods = relations.get('methods', [])
+        for method in methods:
             method_node = f"Method:{method}"
             if not self.graph.has_node(method_node):
                 self.graph.add_node(method_node, type='method', name=method)
             self.graph.add_edge(minor_node, method_node, relation='uses')
+        
+        if methods:
+            logger.debug(f"  🔧 解题方法: {', '.join(methods)}")
     
     def _save_to_cache(self):
         """保存图谱到缓存"""
