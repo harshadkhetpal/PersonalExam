@@ -434,7 +434,7 @@ ls -lh /opt/pangu/openPangu-Embedded-7B-V1.1/
 
 #### 步骤1: 准备JSON题库文件
 
-将JSON格式的题库文件保存在 `education/data/` 目录下。代码仓中有对应示例[question_database_4.json](.education/data/question_database_4.json)。
+将JSON格式的题库文件保存在 `education/data/` 目录下。代码仓中有对应示例 [question_database.json](education/data/question_database.json)。
 
 题目JSON格式示例：
 
@@ -730,8 +730,7 @@ PersonalExam/
 │   │   ├── education_system.db  # SQLite数据库（用户、题目、记录）
 │   │   ├── knowledge_graph.pkl  # 知识图谱缓存
 │   │   ├── kg_hash.txt          # 知识图谱哈希（用于检测更新）
-│   │   ├── question_database.json      # 题库（旧版，用于迁移）
-│   │   ├── question_database_2.json    # 题库（用于迁移）
+│   │   ├── question_database.json      # 题库（JSON格式，用于迁移到数据库）
 │   │   └── student_states.json          # 学生状态（旧版，已迁移到数据库）
 │   ├── models/                  # 模型模块
 │   │   ├── llm_models.py        # 语言模型（盘古7B）

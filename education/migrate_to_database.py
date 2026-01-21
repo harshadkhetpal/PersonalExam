@@ -27,7 +27,7 @@ def main():
     print("开始数据迁移：JSON → SQLite")
     print("=" * 70)
     
-    questions_file = PROJECT_ROOT / "data" / "question_database_4.json"
+    questions_file = PROJECT_ROOT / "data" / "question_database.json"
     states_file = PROJECT_ROOT / "data" / "student_states.json"
     db_path = PROJECT_ROOT / "data" / "education_system.db"
     
