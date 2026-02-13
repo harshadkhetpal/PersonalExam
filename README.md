@@ -22,8 +22,7 @@
 
 ## 📄 论文
 
-本项目已产出论文：
-Beyond Static Question Banks: Dynamic Knowledge Expansion via LLM-Automated Graph Construction and Adaptive Generation
+1. Beyond Static Question Banks: Dynamic Knowledge Expansion via LLM-Automated Graph Construction and Adaptive Generation
 https://doi.org/10.48550/arXiv.2602.00020
 
 ## 📋 目录
