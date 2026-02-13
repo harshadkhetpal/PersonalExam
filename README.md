@@ -20,8 +20,15 @@
 - **项目代码**: 本项目代码采用 **BSL 1.1 (Business Source License 1.1)** 许可证，允许非商业使用，商业使用需要授权。
 - **OpenPangu模型**: 本项目使用的OpenPangu模型采用 OPENPANGU MODEL LICENSE AGREEMENT VERSION 1.0 许可证，需遵守该许可协议的所有条款。
 
+## 📄 论文
+
+本项目已产出论文：
+Beyond Static Question Banks: Dynamic Knowledge Expansion via LLM-Automated Graph Construction and Adaptive Generation
+https://doi.org/10.48550/arXiv.2602.00020
+
 ## 📋 目录
 
+- [论文](#论文)
 - [功能特性](#功能特性)
 - [技术架构](#技术架构)
 - [系统要求](#系统要求)
@@ -858,6 +865,25 @@ BSL 1.1 是一种源代码可见的许可证，允许：
 ### 引用和致谢
 
 **重要声明**：如果您的研究、工作或项目中使用了本项目，请引用并致谢 **深圳市大数据研究院 (SRIBD)** 和 **AI系统与应用课题组**。
+
+#### 论文引用
+
+**引用格式**：
+```
+Wang, Y., Wei, T., Li, Q., & Zeng, L. (2026). Beyond Static Question Banks: Dynamic Knowledge Expansion via LLM-Automated Graph Construction and Adaptive Generation. arXiv preprint arXiv:2602.00020. https://doi.org/10.48550/arXiv.2602.00020
+```
+
+**BibTeX格式**：
+```bibtex
+@article{wang2026beyond,
+  title = {Beyond Static Question Banks: Dynamic Knowledge Expansion via LLM-Automated Graph Construction and Adaptive Generation},
+  author = {Wang, Yingquan and Wei, Tianyu and Li, Qinsi and Zeng, Li},
+  journal = {arXiv preprint arXiv:2602.00020},
+  year = {2026},
+  doi = {10.48550/arXiv.2602.00020},
+  url = {https://arxiv.org/abs/2602.00020}
+}
+```
 
 #### 引用格式
 
