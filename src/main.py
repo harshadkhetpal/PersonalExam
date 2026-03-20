@@ -34,13 +34,19 @@ def main() -> None:
         settings.output_dir = Path(args.output_dir).expanduser()
 
     pipeline = KnowledgeGraphPipeline(settings)
-    graph, graph_json_path, mermaid_path = pipeline.run()
+    outputs = pipeline.run()
 
-    print(f"Topic: {graph.topic}")
-    print(f"Concept count: {len(graph.concepts)}")
-    print(f"Relation count: {len(graph.relations)}")
-    print(f"Knowledge graph JSON: {graph_json_path}")
-    print(f"Mermaid mindmap: {mermaid_path}")
+    print(f"Image count: {len(outputs)}")
+    for output in outputs:
+        print("-" * 60)
+        print(f"Source image: {output.image_path}")
+        print(f"Topic: {output.graph.topic}")
+        print(f"Concept count: {len(output.graph.concepts)}")
+        print(f"Relation count: {len(output.graph.relations)}")
+        print(f"KG nodes CSV: {output.nodes_csv_path}")
+        print(f"KG edges CSV: {output.edges_csv_path}")
+        print(f"KG cypher: {output.cypher_path}")
+        print(f"Mermaid mindmap: {output.mermaid_path}")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
-load_dotenv()
+load_dotenv(override=True)
 
 
 @dataclass
@@ -34,8 +34,8 @@ class Settings:
                 "ZHIPU_BASE_URL",
                 "https://open.bigmodel.cn/api/paas/v4/chat/completions",
             ).strip(),
-            zhipu_multimodal_model=os.getenv("ZHIPU_MULTIMODAL_MODEL", "glm-4v-plus").strip(),
-            zhipu_text_model=os.getenv("ZHIPU_TEXT_MODEL", "glm-4-plus").strip(),
+            zhipu_multimodal_model=os.getenv("ZHIPU_MULTIMODAL_MODEL", "glm-4.6v").strip(),
+            zhipu_text_model=os.getenv("ZHIPU_TEXT_MODEL", "glm-4.7").strip(),
             materials_dir=materials_dir,
             output_dir=output_dir,
             request_timeout=int(os.getenv("REQUEST_TIMEOUT", "120")),

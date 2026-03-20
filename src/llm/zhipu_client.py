@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any
 
@@ -25,15 +26,29 @@ class ZhipuClient:
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
         }
+        connect_timeout = min(15, self.timeout)
+        read_timeout = max(20, self.timeout)
+        last_error: Exception | None = None
 
-        response = requests.post(
-            self.base_url,
-            headers=headers,
-            json=payload,
-            timeout=self.timeout,
-        )
-        response.raise_for_status()
-        data = response.json()
+        for attempt in range(1, 4):
+            try:
+                response = requests.post(
+                    self.base_url,
+                    headers=headers,
+                    json=payload,
+                    timeout=(connect_timeout, read_timeout),
+                )
+                response.raise_for_status()
+                data = response.json()
+                break
+            except (requests.RequestException, ValueError) as exc:
+                last_error = exc
+                if attempt >= 3:
+                    raise
+                time.sleep(min(2**attempt, 5))
+        else:  # pragma: no cover
+            assert last_error is not None
+            raise last_error
 
         content = data["choices"][0]["message"]["content"]
         if isinstance(content, str):
