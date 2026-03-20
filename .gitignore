@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .env
 outputs/
+outputs_*/
+outputs*.log
+outputs*.pid
