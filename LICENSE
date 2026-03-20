@@ -1,0 +1,69 @@
+Business Source License 1.1
+
+Copyright (c) 2025 AI System and Application Research Group @SRIBD
+
+This project is developed and maintained by AI System and Application Research Group, Shenzhen Research Institute of Big Data (SRIBD).
+
+================================================================================
+Additional Use Grant
+
+Subject to the terms and conditions of this Business Source License (the
+"License"), Licensor hereby grants to any person who obtains a copy of this
+software and associated documentation files (the "Software"), a non-exclusive,
+non-transferable license to use, copy, modify, and distribute the Software
+subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. The Software may NOT be used for commercial purposes without explicit
+   written permission from the Licensor. "Commercial purposes" means:
+   - Any use of the Software for which a fee is charged
+   - Any use of the Software by a commercial entity
+   - Any use of the Software that generates revenue
+   - Any use of the Software as part of a commercial product or service
+
+3. The Software may be used for:
+   - Personal, non-commercial use
+   - Educational and research purposes
+   - Internal use within non-commercial organizations
+
+================================================================================
+Important Notes
+
+1. **OpenPangu Model License**: This project uses the OpenPangu model, which is
+   licensed under the OPENPANGU MODEL LICENSE AGREEMENT VERSION 1.0. The use
+   of the OpenPangu model is subject to its own license terms, including:
+   - Geographic restrictions (not for use in the European Union)
+   - Attribution requirements
+   - Trademark restrictions
+   
+   Please refer to the OpenPangu model license for complete terms:
+   https://ai.gitcode.com/ascend-tribe/openpangu-embedded-1b-model/blob/main/LICENSE
+
+2. **Third-Party Dependencies**: This project includes third-party open-source
+   software, each with its own license. Please refer to NOTICE for complete information.
+
+3. **Commercial Licensing**: For commercial use of this Software, please
+   contact the Licensor to obtain a commercial license.
+
+================================================================================
+Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Contact Information
+
+For questions regarding this License or commercial licensing, please contact:
+AI System and Application Research Group @SRIBD
+
+================================================================================
+
+END OF LICENSE
