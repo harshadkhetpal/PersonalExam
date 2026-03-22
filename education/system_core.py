@@ -342,7 +342,7 @@ class SmartEducationSystem:
             if torch.npu.is_available():
                 for i in range(torch.npu.device_count()):
                     torch.npu.empty_cache()
-        except:
+        except Exception:
             pass
 
 
